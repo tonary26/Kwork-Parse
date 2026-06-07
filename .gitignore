@@ -1,0 +1,11 @@
+.env
+*.sqlite3
+*.db
+__pycache__/
+*.py[cod]
+.venv/
+.idea/
+.pytest_cache/
+playwright-report/
+.dual-graph/
+.dual-graph-context/
