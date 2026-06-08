@@ -26,7 +26,7 @@ class Order:
 
 
 def build_projects_url(keywords: str, max_price: int | None = None) -> str:
-    url = f"{KWORK_BASE_URL}/projects?q={quote_plus(keywords)}"
+    url = f"{KWORK_BASE_URL}/projects?q={quote_plus(_normalize_filter_words(keywords))}"
     if max_price is not None:
         url += f"&price_to={max_price}"
     return url
@@ -89,8 +89,8 @@ def order_matches_filter(
     exclude_words: str | None,
 ) -> bool:
     haystack = f"{order.title} {order.description}".lower()
-    required = [word.lower() for word in keywords.split() if word.strip()]
-    excluded = [word.lower() for word in (exclude_words or "").replace(",", " ").split() if word.strip()]
+    required = [word.lower() for word in _normalize_filter_words(keywords).split()]
+    excluded = [word.lower() for word in _normalize_filter_words(exclude_words or "").split()]
 
     if required and not all(word in haystack for word in required):
         return False
@@ -114,6 +114,10 @@ def format_published_at(value: str | None) -> str:
         except ValueError:
             continue
     return value
+
+
+def _normalize_filter_words(value: str) -> str:
+    return " ".join(value.replace(",", " ").split())
 
 
 def _find_order_cards(soup: BeautifulSoup):

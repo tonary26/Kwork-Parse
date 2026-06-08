@@ -130,13 +130,15 @@ def _parse_filter_args(args: str) -> dict[str, object]:
     if keywords and keywords[-1].isdigit() and max_price is None:
         max_price = int(keywords.pop())
 
-    if not keywords:
+    keywords_text = _normalize_keyword_list(keywords)
+
+    if not keywords_text:
         raise ValueError("укажите ключевые слова")
     if min_price is not None and max_price is not None and min_price > max_price:
         raise ValueError("минимальный бюджет не может быть больше максимального")
 
     return {
-        "keywords": " ".join(keywords),
+        "keywords": keywords_text,
         "min_price": min_price,
         "max_price": max_price,
         "exclude_words": exclude_words,
@@ -153,6 +155,10 @@ def _read_positive_int(tokens: list[str], index: int, flag: str) -> int:
     if value < 0:
         raise ValueError(f"{flag} не может быть отрицательным")
     return value
+
+
+def _normalize_keyword_list(keywords: list[str]) -> str:
+    return " ".join(" ".join(keywords).replace(",", " ").split())
 
 
 def _format_filter_details(parsed: dict[str, object]) -> str:

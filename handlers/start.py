@@ -22,6 +22,7 @@ HELP_TEXT = """Мониторинг заказов Kwork.
 
 Расширенный синтаксис фильтра:
 /filter сайт
+/filter python,bot
 /filter python bot --min 1000 --max 5000 --exclude wordpress,php
 """
 
