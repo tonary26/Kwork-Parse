@@ -30,7 +30,8 @@ async def main() -> None:
     try:
         await dispatcher.start_polling(bot)
     finally:
-        scheduler.shutdown(wait=False)
+        scheduler.shutdown(wait=True)
+        await asyncio.sleep(0)
         await bot.session.close()
         await close_db()
 

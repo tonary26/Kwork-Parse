@@ -63,6 +63,29 @@ ALLOWED_USER_IDS=123456789,987654321
 python bot.py
 ```
 
+## Запуск через Docker Compose
+
+Скопируйте пример переменных окружения и заполните токен:
+
+```bash
+cp .env.example .env
+```
+
+Запустите бота:
+
+```bash
+docker compose up -d --build
+```
+
+В Docker Compose база SQLite хранится в volume `kwork-data`, а диагностический HTML, если включить `KWORK_DEBUG_HTML=/app/debug/kwork-last.html`, будет сохраняться в volume `kwork-debug`.
+
+Полезные команды:
+
+```bash
+docker compose logs -f bot
+docker compose down
+```
+
 ## Деплой на VPS через systemd
 
 Создайте `/etc/systemd/system/kwork-bot.service`:

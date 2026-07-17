@@ -1,0 +1,16 @@
+services:
+  bot:
+    build: .
+    container_name: kwork-bot
+    env_file:
+      - .env
+    environment:
+      DATABASE_PATH: /app/data/kwork_bot.sqlite3
+    volumes:
+      - kwork-data:/app/data
+      - kwork-debug:/app/debug
+    restart: unless-stopped
+
+volumes:
+  kwork-data:
+  kwork-debug:
